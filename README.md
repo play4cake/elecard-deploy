@@ -2,6 +2,15 @@
 
 <p align="center"><a href="#english">🇬🇧 English</a> · <a href="#russian">🇷🇺 Русский</a></p>
 
+<p align="center">
+  <img src="https://img.shields.io/badge/Elecard-Boro_probe-0a7bc2" alt="Elecard Boro probe">
+  <img src="https://img.shields.io/badge/systemd-service-30d475?logo=linux&logoColor=white" alt="systemd">
+  <img src="https://img.shields.io/badge/Docker-compose-2496ED?logo=docker&logoColor=white" alt="Docker">
+  <img src="https://img.shields.io/badge/Podman-Quadlet-892CA0?logo=podman&logoColor=white" alt="Podman">
+  <img src="https://img.shields.io/badge/Windows-service-0078d4" alt="Windows service">
+  <img src="https://img.shields.io/badge/license-MIT-lightgrey" alt="MIT">
+</p>
+
 <a id="contents"></a>
 
 ## 📖 Contents · Содержание
