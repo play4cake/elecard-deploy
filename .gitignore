@@ -1,0 +1,27 @@
+# secrets: real auth keys never go to git
+authkey.pub
+*.authkey.pub
+
+# vendor files from the probe archive
+lin64/
+win64/
+share/
+streamMonitor
+streamMonitor.exe
+webrtc
+*.so
+*.so.*
+*.dll
+*.exe
+
+# generated deploy files and probe data
+deploy/
+data/
+record/
+.stored.cache
+
+# editor and OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

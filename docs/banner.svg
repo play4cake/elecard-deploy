@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1a2e"/>
+      <stop offset="0.6" stop-color="#0f2f45"/>
+      <stop offset="1" stop-color="#0d4a52"/>
+    </linearGradient>
+    <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3fd0c9" stop-opacity="0"/>
+      <stop offset="0.25" stop-color="#3fd0c9" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#5aa8ff" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#12324a"/>
+      <stop offset="1" stop-color="#0a1f30"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="320" fill="url(#bg)"/>
+
+  <!-- faint grid -->
+  <g stroke="#ffffff" stroke-opacity="0.04" stroke-width="1">
+    <path d="M0 64H1280M0 128H1280M0 192H1280M0 256H1280"/>
+    <path d="M160 0V320M320 0V320M480 0V320M640 0V320M800 0V320M960 0V320M1120 0V320"/>
+  </g>
+
+  <!-- background signal waves -->
+  <g fill="none" stroke="url(#wave)" stroke-linecap="round">
+    <path d="M300 250 C 380 210, 460 290, 540 250 S 700 210, 780 250 S 940 290, 1020 250 S 1180 210, 1280 250" stroke-width="3" opacity="0.55"/>
+    <path d="M300 272 C 390 240, 470 300, 560 272 S 730 240, 820 272 S 990 300, 1080 272 S 1220 250, 1280 266" stroke-width="2" opacity="0.35"/>
+  </g>
+
+  <!-- probe monitor icon -->
+  <g transform="translate(78 62)">
+    <rect x="0" y="0" width="172" height="124" rx="14" fill="url(#screen)" stroke="#3fd0c9" stroke-width="4"/>
+    <!-- pulse line -->
+    <path d="M14 70 H52 L64 40 L80 100 L94 28 L108 86 L118 62 H158" fill="none" stroke="#3fd0c9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="158" cy="62" r="5" fill="#5aa8ff"/>
+    <!-- stand -->
+    <rect x="72" y="124" width="28" height="22" fill="#3fd0c9" opacity="0.85"/>
+    <rect x="44" y="146" width="84" height="10" rx="5" fill="#3fd0c9"/>
+    <!-- broadcast arcs -->
+    <g fill="none" stroke="#5aa8ff" stroke-width="4" stroke-linecap="round" opacity="0.9">
+      <path d="M190 30 a26 26 0 0 1 0 40"/>
+      <path d="M204 18 a42 42 0 0 1 0 64" opacity="0.6"/>
+      <path d="M218 6 a58 58 0 0 1 0 88" opacity="0.35"/>
+    </g>
+  </g>
+
+  <!-- text -->
+  <g font-family="Noto Sans, Segoe UI, Helvetica, Arial, sans-serif">
+    <text x="340" y="132" fill="#e8f6f7" font-size="60" font-weight="700">Elecard Boro probe <tspan fill="#3fd0c9">· deploy</tspan></text>
+    <text x="342" y="184" fill="#9cc3cf" font-size="28">systemd  ·  Docker  ·  Podman  ·  Windows service</text>
+  </g>
+</svg>

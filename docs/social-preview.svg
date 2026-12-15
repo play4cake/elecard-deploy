@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1a2e"/>
+      <stop offset="0.6" stop-color="#0f2f45"/>
+      <stop offset="1" stop-color="#0d4a52"/>
+    </linearGradient>
+    <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3fd0c9" stop-opacity="0"/>
+      <stop offset="0.3" stop-color="#3fd0c9" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#5aa8ff" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#12324a"/>
+      <stop offset="1" stop-color="#0a1f30"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <g stroke="#ffffff" stroke-opacity="0.04" stroke-width="1">
+    <path d="M0 80H1280M0 160H1280M0 240H1280M0 320H1280M0 400H1280M0 480H1280M0 560H1280"/>
+    <path d="M160 0V640M320 0V640M480 0V640M640 0V640M800 0V640M960 0V640M1120 0V640"/>
+  </g>
+
+  <g fill="none" stroke="url(#wave)" stroke-linecap="round">
+    <path d="M0 540 C 100 500, 200 580, 300 540 S 500 500, 600 540 S 800 580, 900 540 S 1100 500, 1280 540" stroke-width="4" opacity="0.55"/>
+    <path d="M0 568 C 110 536, 210 596, 320 568 S 520 536, 630 568 S 830 596, 940 568 S 1140 540, 1280 560" stroke-width="2.5" opacity="0.35"/>
+  </g>
+
+  <!-- probe monitor icon, centered -->
+  <g transform="translate(554 70) scale(0.9)">
+    <rect x="0" y="0" width="172" height="124" rx="14" fill="url(#screen)" stroke="#3fd0c9" stroke-width="4"/>
+    <path d="M14 70 H52 L64 40 L80 100 L94 28 L108 86 L118 62 H158" fill="none" stroke="#3fd0c9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="158" cy="62" r="5" fill="#5aa8ff"/>
+    <rect x="72" y="124" width="28" height="22" fill="#3fd0c9" opacity="0.85"/>
+    <rect x="44" y="146" width="84" height="10" rx="5" fill="#3fd0c9"/>
+  </g>
+
+  <g font-family="Noto Sans, Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">
+    <text x="640" y="320" fill="#e8f6f7" font-size="72" font-weight="700">Elecard Boro probe</text>
+    <text x="640" y="392" fill="#3fd0c9" font-size="44" font-weight="700">deploy kit</text>
+    <text x="640" y="456" fill="#9cc3cf" font-size="30">systemd  ·  Docker  ·  Podman  ·  Windows service</text>
+  </g>
+</svg>

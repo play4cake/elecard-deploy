@@ -1,0 +1,6 @@
+{"config": {
+  "AppDescription": "my-probe-01",      // probe name on the dashboard, no " < >
+  "server": "https://api.boro.elecard.com",
+//  "proxy": "http://proxy.example:3128", // proxy to reach the Boro server
+  "allowDownloadPcapDump": false
+}}
