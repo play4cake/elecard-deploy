@@ -1,6 +1,32 @@
 <p align="center"><img src="docs/banner.png" alt="Elecard Boro probe · deploy" width="100%"></p>
 
-<p align="center"><b>English</b> · <a href="README.ru.md">Русский</a></p>
+<p align="center"><a href="#english">🇬🇧 English</a> · <a href="#russian">🇷🇺 Русский</a></p>
+
+<a id="contents"></a>
+
+## 📖 Contents · Содержание
+
+| 🇬🇧 English | 🇷🇺 Русский |
+| --- | --- |
+| [📡 Elecard Boro probe · deploy kit](#english) | [📡 Elecard Boro probe · набор для запуска](#russian) |
+| [✨ What's inside](#en-what-s-inside) | [✨ Что внутри](#ru-what-s-inside) |
+| [📥 1. Get the probe](#en-1-get-the-probe) | [📥 1. Скачать пробник](#ru-1-get-the-probe) |
+| [🔑 2. `authkey.pub` is a secret](#en-2-authkey-pub-is-a-secret) | [🔑 2. `authkey.pub` это секрет](#ru-2-authkey-pub-is-a-secret) |
+| [🧭 3. Pick a way](#en-3-pick-a-way) | [🧭 3. Выбрать способ](#ru-3-pick-a-way) |
+| [🧩 4a. systemd](#en-4a-systemd) | [🧩 4а. systemd](#ru-4a-systemd) |
+| [🐳 4b. Docker](#en-4b-docker) | [🐳 4б. Docker](#ru-4b-docker) |
+| [🦭 4c. Podman](#en-4c-podman) | [🦭 4в. Podman](#ru-4c-podman) |
+| [🪟 Windows](#en-windows) | [🪟 Windows](#ru-windows) |
+| [⚙️ monitor.cfg](#en-monitor-cfg) | [⚙️ monitor.cfg](#ru-monitor-cfg) |
+| [🛡️ Why root](#en-why-root) | [🛡️ Зачем root](#ru-why-root) |
+| [🩺 Check that it works](#en-check-that-it-works) | [🩺 Проверить, что работает](#ru-check-that-it-works) |
+| [🔥 Firewall](#en-firewall) | [🔥 Брандмауэр](#ru-firewall) |
+| [🔄 Update](#en-update) | [🔄 Обновить](#ru-update) |
+| [🧹 Remove](#en-remove) | [🧹 Удалить](#ru-remove) |
+| [❓ Problems](#en-problems) | [❓ Если что-то не так](#ru-problems) |
+| [📄 License](#en-license) | [📄 Лицензия](#ru-license) |
+
+<a id="english"></a>
 
 # 📡 Elecard Boro probe · deploy kit
 
@@ -10,6 +36,7 @@ Boro is a cloud service that checks the quality of video streams (`udp://`, `rtp
 
 > This repo has no probe files from Elecard. You download the probe from your own Boro project, and these scripts help you run it.
 
+<a id="en-what-s-inside"></a>
 ## ✨ What's inside
 
 | Path | What it is |
@@ -22,6 +49,7 @@ Boro is a cloud service that checks the quality of video streams (`udp://`, `rtp
 | `windows/*.bat` | 🪟 install and remove the Windows service |
 | `config/*.example` | the shape of `monitor.cfg` and `authkey.pub` |
 
+<a id="en-1-get-the-probe"></a>
 ## 📥 1. Get the probe
 
 1. Sign up or log in at [boro.elecard.com](https://boro.elecard.com/users/sign_up).
@@ -30,6 +58,7 @@ Boro is a cloud service that checks the quality of video streams (`udp://`, `rtp
 
 > 📌 The archive works only with the project you downloaded it from.
 
+<a id="en-2-authkey-pub-is-a-secret"></a>
 ## 🔑 2. `authkey.pub` is a secret
 
 The name looks like a public key, but it is not one. It is a small JSON file with a token that links the probe to your Boro project:
@@ -46,6 +75,7 @@ The name looks like a public key, but it is not one. It is a small JSON file wit
 - 🔒 Keep it readable only by root: `chmod 600 authkey.pub`.
 - The file comes inside the archive, next to `streamMonitor`.
 
+<a id="en-3-pick-a-way"></a>
 ## 🧭 3. Pick a way
 
 | Way | Pick it when |
@@ -75,6 +105,7 @@ The generator takes the same options in all modes:
 
 Run `./generate.sh --help` for the full list.
 
+<a id="en-4a-systemd"></a>
 ## 🧩 4a. systemd
 
 ```sh
@@ -86,6 +117,7 @@ sudo systemctl enable --now boro-probe
 
 You get `/etc/systemd/system/boro-probe.service`. It restarts the probe if it falls, waits 2 minutes between tries, and on SELinux systems it labels the binary so systemd can start it.
 
+<a id="en-4b-docker"></a>
 ## 🐳 4b. Docker
 
 ```sh
@@ -102,6 +134,7 @@ You get `deploy/boro-probe/compose.yaml` and a `Dockerfile` next to it.
 - 📂 The probe folder is mounted read-write: the probe saves its tasks in `monitor.cfg`, and also writes `.stored.cache` and `record/` there.
 - 🩺 The healthcheck looks for a running `streamMonitor` process.
 
+<a id="en-4c-podman"></a>
 ## 🦭 4c. Podman
 
 ```sh
@@ -114,6 +147,7 @@ sudo systemctl start boro-probe
 
 You get `/etc/containers/systemd/boro-probe.container`. Quadlet turns it into `boro-probe.service`, and it starts on boot by itself. The folder is mounted with `:Z`, so SELinux is fine with it.
 
+<a id="en-windows"></a>
 ## 🪟 Windows
 
 1. Install [Npcap](https://npcap.com/) first. In the installer turn on **WinPcap API-compatible Mode** and **Support Loopback Traffic**.
@@ -125,6 +159,7 @@ Want two probes on one PC? Make a second copy of the folder and give it another 
 
 If you prefer to do it by hand: `streamMonitor.exe -RBoro_service` installs the service, `streamMonitor.exe -UBoro_service` removes it. There is no space after `-R` and `-U`.
 
+<a id="en-monitor-cfg"></a>
 ## ⚙️ monitor.cfg
 
 ```js
@@ -145,6 +180,7 @@ If you prefer to do it by hand: `streamMonitor.exe -RBoro_service` installs the 
 
 ⚠️ After the first start the probe writes its tasks into this file. The generator never overwrites an existing `monitor.cfg` unless you add `--force-config`.
 
+<a id="en-why-root"></a>
 ## 🛡️ Why root
 
 Without root the probe still runs, but it loses:
@@ -154,6 +190,7 @@ Without root the probe still runs, but it loses:
 - sniffer capture of mirrored traffic
 - multicast on ports below 1024
 
+<a id="en-check-that-it-works"></a>
 ## 🩺 Check that it works
 
 1. Open your project on [boro.elecard.com](https://boro.elecard.com). The probe shows up in the left panel soon after the start.
@@ -165,11 +202,13 @@ Without root the probe still runs, but it loses:
 | systemd, Podman | `journalctl -u boro-probe -f` |
 | Docker | `docker compose logs -f` |
 
+<a id="en-firewall"></a>
 ## 🔥 Firewall
 
 - **Outgoing:** `443/tcp` to the Boro server, `53` for DNS, `3478/udp` and `19302/udp` for STUN (the probe has a WebRTC part). Most servers allow outgoing traffic already.
 - **Incoming:** only the ports your streams come to (UDP/RTP), plus `162/udp` if you use SNMP traps. Open just what you use.
 
+<a id="en-update"></a>
 ## 🔄 Update
 
 1. Download a fresh archive with **Get Probe**.
@@ -177,6 +216,7 @@ Without root the probe still runs, but it loses:
 3. Replace the files in your `lin64` folder. Keep your `monitor.cfg` and `authkey.pub`.
 4. Start it again.
 
+<a id="en-remove"></a>
 ## 🧹 Remove
 
 | Way | Commands |
@@ -186,6 +226,7 @@ Without root the probe still runs, but it loses:
 | Podman | `systemctl stop boro-probe` → delete `/etc/containers/systemd/boro-probe.container` → `systemctl daemon-reload` |
 | Windows | run `uninstall-service.bat` as Administrator |
 
+<a id="en-problems"></a>
 ## ❓ Problems
 
 - 🚫 **The probe is not on the dashboard.** Check that `authkey.pub` is in the probe folder and belongs to this project. Check that the server can reach `https://api.boro.elecard.com`.
@@ -193,6 +234,226 @@ Without root the probe still runs, but it loses:
 - 🔐 **systemd says permission denied on SELinux.** The unit labels the binary on every start. If it still fails, run `chcon -t bin_t streamMonitor webrtc` in the probe folder and restart.
 - 🔁 **The probe restarts every 2 minutes.** Read the logs. Most often it's a wrong or missing `authkey.pub`.
 
+<a id="en-license"></a>
 ## 📄 License
 
 The scripts and docs in this repo are under the [MIT license](LICENSE). The Boro probe is commercial software by Elecard; it comes with its own license and third-party notices inside the archive.
+
+<p align="right"><a href="#contents">⬆️ Contents</a></p>
+
+---
+
+<a id="russian"></a>
+
+# 📡 Elecard Boro probe · набор для запуска
+
+Готовые файлы, чтобы запустить пробник [Elecard Boro](https://boro.elecard.com) на Linux как **службу systemd**, в **Docker** или в **Podman**. Для **Windows** есть два маленьких скрипта, которые ставят пробник службой.
+
+Boro это облачный сервис, который проверяет качество видеопотоков (`udp://`, `rtp://`, `http(s)://`, `file://`). Пробник работает на вашей машине, следит за потоками и отправляет результаты в дашборд Boro.
+
+> Файлов пробника от Elecard здесь нет. Пробник вы скачиваете из своего проекта в Boro, а эти скрипты помогают его запустить.
+
+<a id="ru-what-s-inside"></a>
+## ✨ Что внутри
+
+| Путь | Что это |
+|---|---|
+| `generate.sh` | 🛠️ создаёт файлы для запуска из ваших значений (`systemd`, `docker`, `podman`) |
+| `docker/Dockerfile` | 🐳 маленький образ: Debian + сертификаты, без файлов вендора |
+| `docker/compose.example.yaml` | пример того, что генератор пишет для Docker |
+| `podman/boro-probe.container.example` | пример Quadlet-файла для Podman |
+| `systemd/boro-probe.service.example` | пример юнита systemd |
+| `windows/*.bat` | 🪟 установка и удаление службы Windows |
+| `config/*.example` | как выглядят `monitor.cfg` и `authkey.pub` |
+
+<a id="ru-1-get-the-probe"></a>
+## 📥 1. Скачать пробник
+
+1. Зарегистрируйтесь или войдите на [boro.elecard.com](https://boro.elecard.com/users/sign_up).
+2. Откройте свой проект (или нажмите **Add Project**), затем нажмите **Get Probe**.
+3. Перенесите zip на сервер и распакуйте. Нужна папка `lin64/`. Например: `/opt/boro/lin64`.
+
+> 📌 Архив работает только с тем проектом, из которого его скачали.
+
+<a id="ru-2-authkey-pub-is-a-secret"></a>
+## 🔑 2. `authkey.pub` это секрет
+
+По названию похоже на публичный ключ, но это не он. Это маленький JSON с токеном, который привязывает пробник к вашему проекту в Boro:
+
+```json
+{
+  "project": "YOUR_PROJECT_NAME",
+  "url": "https://boro.elecard.com/projects/YOUR_PROJECT_ID",
+  "key": "YOUR_PROJECT_AUTH_KEY"
+}
+```
+
+- 🙈 Не коммитьте его и никуда не выкладывайте. `.gitignore` этого репозитория его уже пропускает.
+- 🔒 Пусть его читает только root: `chmod 600 authkey.pub`.
+- Файл лежит в архиве, рядом со `streamMonitor`.
+
+<a id="ru-3-pick-a-way"></a>
+## 🧭 3. Выбрать способ
+
+| Способ | Когда подходит |
+|---|---|
+| 🧩 **systemd** | Обычный сервер без контейнеров. Самый простой, так же ставит сам вендор |
+| 🐳 **Docker** | На сервере уже всё крутится через Docker Compose |
+| 🦭 **Podman** | Fedora / RHEL / Rocky / Alma, или вам нравятся Quadlet-юниты |
+
+Внутри все три способа устроены одинаково: пробник лежит в вашей папке на хосте и работает от root с доступом к сети хоста. Поэтому обновление всегда одно и то же: заменить файлы и перезапустить.
+
+У генератора одни и те же опции во всех режимах:
+
+```sh
+./generate.sh <systemd|docker|podman> --probe-dir /opt/boro/lin64 [опции]
+```
+
+| Опция | Что делает |
+|---|---|
+| `--probe-dir DIR` | ваша распакованная папка `lin64` (обязательно) |
+| `--name NAME` | имя службы или контейнера, по умолчанию `boro-probe` |
+| `--authkey FILE` | копирует ваш `authkey.pub` в папку пробника с правами 600 |
+| `--description TEXT` | имя пробника в дашборде |
+| `--server URL` | сервер API Boro, по умолчанию `https://api.boro.elecard.com` |
+| `--proxy URL` | HTTP-прокси, если напрямую пробник наружу не ходит |
+| `--allow-pcap-download` | разрешить скачивать записи Pcap из дашборда |
+| `--dry-run` | 👀 только показать файлы, ничего не записывать |
+
+Полный список: `./generate.sh --help`.
+
+<a id="ru-4a-systemd"></a>
+## 🧩 4а. systemd
+
+```sh
+sudo ./generate.sh systemd --probe-dir /opt/boro/lin64 \
+  --authkey ~/authkey.pub --description "probe-01"
+sudo systemctl daemon-reload
+sudo systemctl enable --now boro-probe
+```
+
+Получится `/etc/systemd/system/boro-probe.service`. Если пробник упадёт, служба поднимет его снова, с паузой 2 минуты между попытками. На системах с SELinux она ставит бинарнику нужную метку, чтобы systemd мог его запустить.
+
+<a id="ru-4b-docker"></a>
+## 🐳 4б. Docker
+
+```sh
+sudo ./generate.sh docker --probe-dir /opt/boro/lin64 \
+  --authkey ~/authkey.pub --description "probe-01"
+cd deploy/boro-probe
+sudo docker compose up -d --build
+```
+
+Получится `deploy/boro-probe/compose.yaml` и рядом `Dockerfile`.
+
+- 🌐 `network_mode: host`, чтобы пробник видел мультикаст на настоящих сетевых картах.
+- 🧷 Права `NET_RAW` и `NET_ADMIN` нужны для метрик Ethernet и записи Pcap.
+- 📂 Папка пробника подключена на запись: пробник хранит задачи в `monitor.cfg`, а ещё пишет туда `.stored.cache` и `record/`.
+- 🩺 Проверка здоровья смотрит, запущен ли процесс `streamMonitor`.
+
+<a id="ru-4c-podman"></a>
+## 🦭 4в. Podman
+
+```sh
+sudo podman build -t localhost/boro-probe-runtime:1 docker/
+sudo ./generate.sh podman --probe-dir /opt/boro/lin64 \
+  --authkey ~/authkey.pub --description "probe-01"
+sudo systemctl daemon-reload
+sudo systemctl start boro-probe
+```
+
+Получится `/etc/containers/systemd/boro-probe.container`. Quadlet сделает из него `boro-probe.service`, и он сам запустится после перезагрузки. Папка подключена с `:Z`, так что SELinux не мешает.
+
+<a id="ru-windows"></a>
+## 🪟 Windows
+
+1. Сначала поставьте [Npcap](https://npcap.com/). В установщике включите **WinPcap API-compatible Mode** и **Support Loopback Traffic**.
+2. Скопируйте папку `win64/` из архива туда, где она будет жить. Положите `authkey.pub` рядом со `streamMonitor.exe`.
+3. В ту же папку скопируйте `windows/install-service.bat` и `windows/uninstall-service.bat`.
+4. Запустите `install-service.bat` от администратора. Он зарегистрирует службу (по умолчанию `Boro_service`), добавит правила брандмауэра и запустит её.
+
+Нужно два пробника на одном компьютере? Сделайте вторую копию папки и дайте другое имя: `install-service.bat Boro_service2`.
+
+Если хочется руками: `streamMonitor.exe -RBoro_service` ставит службу, `streamMonitor.exe -UBoro_service` удаляет. Пробела после `-R` и `-U` нет.
+
+<a id="ru-monitor-cfg"></a>
+## ⚙️ monitor.cfg
+
+```js
+{"config": {
+  "AppDescription": "probe-01",
+  "server": "https://api.boro.elecard.com",
+//  "proxy": "http://proxy.example:3128",
+  "allowDownloadPcapDump": false
+}}
+```
+
+| Ключ | Что значит |
+|---|---|
+| `AppDescription` | 🏷️ имя пробника в дашборде. Без `"`, `<`, `>` |
+| `server` | адрес API Boro. Менять, только если у вас свой сервер Boro |
+| `proxy` | HTTP-прокси. Уберите `//`, чтобы включить |
+| `allowDownloadPcapDump` | `true` разрешает скачивать записи Pcap из браузера. По умолчанию выключено ради безопасности |
+
+⚠️ После первого запуска пробник сам записывает в этот файл свои задачи. Генератор не трогает уже существующий `monitor.cfg`, если не добавить `--force-config`.
+
+<a id="ru-why-root"></a>
+## 🛡️ Зачем root
+
+Без root пробник работает, но теряет:
+
+- метрики на уровне Ethernet: IAT, MLR/DF, TOS/DSCP, TTL, MAC-адреса
+- запись потоков в Pcap
+- захват зеркалированного трафика сниффером
+- мультикаст на портах ниже 1024
+
+<a id="ru-check-that-it-works"></a>
+## 🩺 Проверить, что работает
+
+1. Откройте свой проект на [boro.elecard.com](https://boro.elecard.com). Вскоре после запуска пробник появится в левой панели.
+2. Нажмите на него, затем **Add task**, и добавьте адрес потока.
+3. Логи:
+
+| Способ | Команда |
+|---|---|
+| systemd, Podman | `journalctl -u boro-probe -f` |
+| Docker | `docker compose logs -f` |
+
+<a id="ru-firewall"></a>
+## 🔥 Брандмауэр
+
+- **Исходящие:** `443/tcp` до сервера Boro, `53` для DNS, `3478/udp` и `19302/udp` для STUN (у пробника есть часть на WebRTC). Обычно исходящие и так открыты.
+- **Входящие:** только порты, на которые приходят ваши потоки (UDP/RTP), и `162/udp`, если нужны SNMP-трапы. Открывайте только то, чем пользуетесь.
+
+<a id="ru-update"></a>
+## 🔄 Обновить
+
+1. Скачайте свежий архив кнопкой **Get Probe**.
+2. Остановите службу или контейнер.
+3. Замените файлы в папке `lin64`. Свои `monitor.cfg` и `authkey.pub` оставьте.
+4. Запустите снова.
+
+<a id="ru-remove"></a>
+## 🧹 Удалить
+
+| Способ | Команды |
+|---|---|
+| systemd | `systemctl disable --now boro-probe` → удалить `/etc/systemd/system/boro-probe.service` → `systemctl daemon-reload` |
+| Docker | `docker compose down` в `deploy/boro-probe` |
+| Podman | `systemctl stop boro-probe` → удалить `/etc/containers/systemd/boro-probe.container` → `systemctl daemon-reload` |
+| Windows | запустить `uninstall-service.bat` от администратора |
+
+<a id="ru-problems"></a>
+## ❓ Если что-то не так
+
+- 🚫 **Пробника нет в дашборде.** Проверьте, что `authkey.pub` лежит в папке пробника и он от этого проекта. Проверьте, что сервер достаёт до `https://api.boro.elecard.com`.
+- 📉 **У мультикаст-потока нет данных.** Пробник должен работать в сети хоста (все способы здесь так и делают). Проверьте, что поток реально приходит на эту сетевую карту, и укажите её IP в задаче (**Network interface IP**).
+- 🔐 **systemd пишет permission denied на SELinux.** Юнит ставит метку бинарнику при каждом старте. Если всё равно не запускается, выполните в папке пробника `chcon -t bin_t streamMonitor webrtc` и перезапустите.
+- 🔁 **Пробник перезапускается каждые 2 минуты.** Посмотрите логи. Чаще всего дело в неверном или отсутствующем `authkey.pub`.
+
+<a id="ru-license"></a>
+## 📄 Лицензия
+
+Скрипты и документация в этом репозитории под [лицензией MIT](LICENSE). Пробник Boro это коммерческая программа Elecard, её лицензия и сведения о сторонних компонентах лежат внутри архива.
+
+<p align="right"><a href="#contents">⬆️ К содержанию</a></p>
