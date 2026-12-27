@@ -143,6 +143,23 @@ You get `deploy/boro-probe/compose.yaml` and a `Dockerfile` next to it.
 - 📂 The probe folder is mounted read-write: the probe saves its tasks in `monitor.cfg`, and also writes `.stored.cache` and `record/` there.
 - 🩺 The healthcheck looks for a running `streamMonitor` process.
 
+**Without compose**, one `docker run` with the same settings. `generate.sh docker` still copies `authkey.pub` and writes `monitor.cfg`; the `compose.yaml` it makes is then not needed:
+
+```sh
+sudo ./generate.sh docker --probe-dir /opt/boro/lin64 \
+  --authkey ~/authkey.pub --description "probe-01"
+sudo docker build -t boro-probe-runtime:1 docker/
+sudo docker run -d --name boro-probe --restart unless-stopped \
+  --network host --cap-add NET_RAW --cap-add NET_ADMIN --init --stop-timeout 30 \
+  -v /opt/boro/lin64:/opt/boro/lin64 -w /opt/boro/lin64 \
+  --health-cmd 'pgrep -x streamMonitor' --health-interval 60s --health-timeout 10s \
+  --health-start-period 60s --health-retries 3 \
+  --log-opt max-size=10m --log-opt max-file=3 \
+  boro-probe-runtime:1 /opt/boro/lin64/streamMonitor
+```
+
+Status: `sudo docker ps` (it shows `healthy`), logs: `sudo docker logs -f boro-probe`. `--restart unless-stopped` starts it again after a reboot.
+
 <a id="en-4c-podman"></a>
 ## 🦭 4c. Podman
 
@@ -155,6 +172,21 @@ sudo systemctl start boro-probe
 ```
 
 You get `/etc/containers/systemd/boro-probe.container`. Quadlet turns it into `boro-probe.service`, and it starts on boot by itself. The folder is mounted with `:Z`, so SELinux is fine with it.
+
+**Without Quadlet**, for a quick try: run `generate.sh docker` as in [4b](#en-4b-docker) to get `authkey.pub` and `monitor.cfg` into the folder, then:
+
+```sh
+sudo podman build -t localhost/boro-probe-runtime:1 docker/
+sudo podman run -d --name boro-probe --restart always \
+  --network host --cap-add NET_RAW --cap-add NET_ADMIN --init --stop-timeout 30 \
+  -v /opt/boro/lin64:/opt/boro/lin64:Z -w /opt/boro/lin64 \
+  --health-cmd 'pgrep -x streamMonitor' --health-interval 60s --health-timeout 10s \
+  --health-start-period 60s --health-retries 3 \
+  --log-driver journald \
+  localhost/boro-probe-runtime:1 /opt/boro/lin64/streamMonitor
+```
+
+`podman run` alone does not start again after a reboot (only with `podman-restart.service` turned on), so for a server use the Quadlet unit above. Logs: `sudo podman logs -f boro-probe`. Remove: `sudo podman rm -f boro-probe`.
 
 <a id="en-windows"></a>
 ## 🪟 Windows
@@ -209,7 +241,7 @@ Without root the probe still runs, but it loses:
 | Way | Command |
 |---|---|
 | systemd, Podman | `journalctl -u boro-probe -f` |
-| Docker | `docker compose logs -f` |
+| Docker | `docker compose logs -f`, or `docker logs -f boro-probe` without compose |
 
 <a id="en-firewall"></a>
 ## 🔥 Firewall
@@ -231,7 +263,7 @@ Without root the probe still runs, but it loses:
 | Way | Commands |
 |---|---|
 | systemd | `systemctl disable --now boro-probe` → delete `/etc/systemd/system/boro-probe.service` → `systemctl daemon-reload` |
-| Docker | `docker compose down` in `deploy/boro-probe` |
+| Docker | `docker compose down` in `deploy/boro-probe`, or `docker rm -f boro-probe` without compose |
 | Podman | `systemctl stop boro-probe` → delete `/etc/containers/systemd/boro-probe.container` → `systemctl daemon-reload` |
 | Windows | run `uninstall-service.bat` as Administrator |
 
@@ -360,6 +392,23 @@ sudo docker compose up -d --build
 - 📂 Папка пробника подключена на запись: пробник хранит задачи в `monitor.cfg`, а ещё пишет туда `.stored.cache` и `record/`.
 - 🩺 Проверка здоровья смотрит, запущен ли процесс `streamMonitor`.
 
+**Без compose** — один `docker run` с теми же настройками. `generate.sh docker` всё равно копирует `authkey.pub` и пишет `monitor.cfg`; `compose.yaml`, который он сделает, тогда не нужен:
+
+```sh
+sudo ./generate.sh docker --probe-dir /opt/boro/lin64 \
+  --authkey ~/authkey.pub --description "probe-01"
+sudo docker build -t boro-probe-runtime:1 docker/
+sudo docker run -d --name boro-probe --restart unless-stopped \
+  --network host --cap-add NET_RAW --cap-add NET_ADMIN --init --stop-timeout 30 \
+  -v /opt/boro/lin64:/opt/boro/lin64 -w /opt/boro/lin64 \
+  --health-cmd 'pgrep -x streamMonitor' --health-interval 60s --health-timeout 10s \
+  --health-start-period 60s --health-retries 3 \
+  --log-opt max-size=10m --log-opt max-file=3 \
+  boro-probe-runtime:1 /opt/boro/lin64/streamMonitor
+```
+
+Состояние: `sudo docker ps` (там будет `healthy`), журнал: `sudo docker logs -f boro-probe`. С `--restart unless-stopped` пробник снова запустится после перезагрузки.
+
 <a id="ru-4c-podman"></a>
 ## 🦭 4в. Podman
 
@@ -372,6 +421,21 @@ sudo systemctl start boro-probe
 ```
 
 Получится `/etc/containers/systemd/boro-probe.container`. Quadlet сделает из него `boro-probe.service`, и он сам запустится после перезагрузки. Папка подключена с `:Z`, так что SELinux не мешает.
+
+**Без Quadlet**, чтобы быстро попробовать: запустите `generate.sh docker`, как в [4б](#ru-4b-docker), чтобы в папке появились `authkey.pub` и `monitor.cfg`, потом:
+
+```sh
+sudo podman build -t localhost/boro-probe-runtime:1 docker/
+sudo podman run -d --name boro-probe --restart always \
+  --network host --cap-add NET_RAW --cap-add NET_ADMIN --init --stop-timeout 30 \
+  -v /opt/boro/lin64:/opt/boro/lin64:Z -w /opt/boro/lin64 \
+  --health-cmd 'pgrep -x streamMonitor' --health-interval 60s --health-timeout 10s \
+  --health-start-period 60s --health-retries 3 \
+  --log-driver journald \
+  localhost/boro-probe-runtime:1 /opt/boro/lin64/streamMonitor
+```
+
+Сам по себе `podman run` после перезагрузки не поднимется (только если включён `podman-restart.service`), поэтому на сервере лучше юнит Quadlet выше. Журнал: `sudo podman logs -f boro-probe`. Удалить: `sudo podman rm -f boro-probe`.
 
 <a id="ru-windows"></a>
 ## 🪟 Windows
@@ -426,7 +490,7 @@ sudo systemctl start boro-probe
 | Способ | Команда |
 |---|---|
 | systemd, Podman | `journalctl -u boro-probe -f` |
-| Docker | `docker compose logs -f` |
+| Docker | `docker compose logs -f`, или `docker logs -f boro-probe` без compose |
 
 <a id="ru-firewall"></a>
 ## 🔥 Брандмауэр
@@ -448,7 +512,7 @@ sudo systemctl start boro-probe
 | Способ | Команды |
 |---|---|
 | systemd | `systemctl disable --now boro-probe` → удалить `/etc/systemd/system/boro-probe.service` → `systemctl daemon-reload` |
-| Docker | `docker compose down` в `deploy/boro-probe` |
+| Docker | `docker compose down` в `deploy/boro-probe`, или `docker rm -f boro-probe` без compose |
 | Podman | `systemctl stop boro-probe` → удалить `/etc/containers/systemd/boro-probe.container` → `systemctl daemon-reload` |
 | Windows | запустить `uninstall-service.bat` от администратора |
 
