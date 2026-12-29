@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="445" viewBox="0 0 1000 445">
+<!-- Animated terminal: messages of generate.sh; cycle 16 s, reduced motion = everything at once -->
+<style>.s{animation-duration:16s;animation-timing-function:steps(1,end);animation-iteration-count:infinite;animation-fill-mode:both}.s0{animation-name:k0}.s1{animation-name:k1}.s2{animation-name:k2}.s3{animation-name:k3}.s4{animation-name:k4}.s5{animation-name:k5}.s6{animation-name:k6}.s7{animation-name:k7}.s8{animation-name:k8}.s9{animation-name:k9}@keyframes k0{0%{opacity:0}2%{opacity:1}97%{opacity:0}}@keyframes k1{0%{opacity:0}11%{opacity:1}97%{opacity:0}}@keyframes k2{0%{opacity:0}19%{opacity:1}97%{opacity:0}}@keyframes k3{0%{opacity:0}28%{opacity:1}97%{opacity:0}}@keyframes k4{0%{opacity:0}37%{opacity:1}97%{opacity:0}}@keyframes k5{0%{opacity:0}45%{opacity:1}97%{opacity:0}}@keyframes k6{0%{opacity:0}54%{opacity:1}97%{opacity:0}}@keyframes k7{0%{opacity:0}63%{opacity:1}97%{opacity:0}}@keyframes k8{0%{opacity:0}71%{opacity:1}97%{opacity:0}}@keyframes k9{0%{opacity:0}80%{opacity:1}97%{opacity:0}}@media (prefers-reduced-motion:reduce){.s{animation:none!important;opacity:1!important}}</style>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1a2e"/><stop offset="0.6" stop-color="#0f2b40"/><stop offset="1" stop-color="#0f4650"/></linearGradient>
+<linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#143a4e"/><stop offset="1" stop-color="#0f2c3e"/></linearGradient>
+<linearGradient id="blk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#19485c"/><stop offset="1" stop-color="#143a4e"/></linearGradient>
+<linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#174558"/><stop offset="1" stop-color="#123547"/></linearGradient>
+<linearGradient id="hdr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3dd6d0"/><stop offset="1" stop-color="#4a9ff5"/></linearGradient>
+<pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="1.2" fill="#3dd6d0" opacity="0.12"/></pattern>
+<filter id="sh" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#000000" flood-opacity="0.45"/></filter>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#5ee6a0"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#ff6f7d"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#ffb84d"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#7cc4ff"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#c49bff"/></marker><marker id="ay" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#ffe08a"/></marker>
+</defs>
+<rect width="1000" height="445" rx="16" fill="url(#bg)"/><rect width="1000" height="445" rx="16" fill="url(#dots)"/>
+<g font-family="DejaVu Sans, Noto Sans, sans-serif">
+<rect x="12" y="12" width="976" height="421" rx="12" fill="#08121d" stroke="#2b6677" filter="url(#sh)"/>
+<path d="M12 24 A12 12 0 0 1 24 12 H976 A12 12 0 0 1 988 24 V46 H12 Z" fill="url(#bar)"/><circle cx="34" cy="29" r="6" fill="#ff6f7d"/><circle cx="54" cy="29" r="6" fill="#ffb84d"/><circle cx="74" cy="29" r="6" fill="#5ee6a0"/>
+<text x="500.0" y="34" font-size="13" text-anchor="middle" fill="#cde7ec">stream-server — the probe as a systemd service</text>
+<g class="s s0">
+<text x="26" y="74" font-size="13" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eefafb"><tspan fill="#5ee6a0">$</tspan> sudo ./generate.sh systemd --probe-dir /opt/boro/lin64 \</text>
+<text x="26" y="93" font-size="13" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eefafb">    --authkey ~/authkey.pub --description "probe-01"</text>
+</g>
+<g class="s s1">
+<text x="26" y="112" font-size="13" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eefafb"><tspan fill="#7cc4ff">&gt;&gt;</tspan> copied authkey.pub (mode 600)</text>
+</g>
+<g class="s s2">
+<text x="26" y="131" font-size="13" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eefafb"><tspan fill="#7cc4ff">&gt;&gt;</tspan> wrote /opt/boro/lin64/monitor.cfg</text>
+</g>
+<g class="s s3">
+<text x="26" y="150" font-size="13" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eefafb"><tspan fill="#7cc4ff">&gt;&gt;</tspan> wrote /etc/systemd/system/boro-probe.service</text>
+</g>
+<g class="s s4">
+<text x="26" y="179" font-size="13" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eefafb">Next:</text>
+<text x="26" y="198" font-size="13" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eefafb">  systemctl daemon-reload</text>
+<text x="26" y="217" font-size="13" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eefafb">  systemctl enable --now boro-probe</text>
+<text x="26" y="236" font-size="13" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eefafb">  systemctl status boro-probe</text>
+<text x="26" y="255" font-size="13" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eefafb">  journalctl -u boro-probe -f</text>
+</g>
+<g class="s s5">
+<text x="26" y="284" font-size="13" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eefafb"><tspan fill="#5ee6a0">$</tspan> sudo systemctl daemon-reload &amp;&amp; sudo systemctl enable --now boro-probe</text>
+</g>
+<g class="s s6">
+<text x="26" y="303" font-size="13" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eefafb"><tspan fill="#5ee6a0">$</tspan> systemctl is-active boro-probe</text>
+</g>
+<g class="s s7">
+<text x="26" y="322" font-size="13" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eefafb"><tspan fill="#5ee6a0">active</tspan></text>
+</g>
+<g class="s s8">
+<text x="26" y="351" font-size="13" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eefafb"><tspan fill="#8fbfca"># monitor.cfg keeps the tasks of the probe: it is never replaced by accident</tspan></text>
+<text x="26" y="370" font-size="13" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eefafb"><tspan fill="#5ee6a0">$</tspan> sudo ./generate.sh systemd --probe-dir /opt/boro/lin64 --description "probe-02"</text>
+</g>
+<g class="s s9">
+<text x="26" y="389" font-size="13" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eefafb"><tspan fill="#ff6f7d">error:</tspan> /opt/boro/lin64/monitor.cfg already exists. The probe stores its tasks in it, so it is not replaced.</text>
+<text x="26" y="408" font-size="13" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eefafb">Use --force-config if you really want a fresh file.</text>
+</g>
+</g>
+</svg>

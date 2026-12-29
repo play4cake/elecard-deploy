@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="500" viewBox="0 0 1180 500">
+<!-- From README.md, section Why root -->
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1a2e"/><stop offset="0.6" stop-color="#0f2b40"/><stop offset="1" stop-color="#0f4650"/></linearGradient>
+<linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#143a4e"/><stop offset="1" stop-color="#0f2c3e"/></linearGradient>
+<linearGradient id="blk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#19485c"/><stop offset="1" stop-color="#143a4e"/></linearGradient>
+<linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#174558"/><stop offset="1" stop-color="#123547"/></linearGradient>
+<linearGradient id="hdr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3dd6d0"/><stop offset="1" stop-color="#4a9ff5"/></linearGradient>
+<pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="1.2" fill="#3dd6d0" opacity="0.12"/></pattern>
+<filter id="sh" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#000000" flood-opacity="0.45"/></filter>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#5ee6a0"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#ff6f7d"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#ffb84d"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#7cc4ff"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#c49bff"/></marker><marker id="ay" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#ffe08a"/></marker>
+</defs>
+<rect width="1180" height="500" rx="16" fill="url(#bg)"/><rect width="1180" height="500" rx="16" fill="url(#dots)"/>
+<g font-family="DejaVu Sans, Noto Sans, sans-serif">
+<text x="40" y="48" font-size="26" font-weight="bold" fill="#ffffff">Why the probe runs as root</text>
+<rect x="40" y="58" width="120" height="3" rx="1.5" fill="url(#hdr)"/>
+<text x="40" y="84" font-size="14" fill="#8fbfca">without root it still runs, but it loses a part of the measurements</text>
+<rect x="30" y="104" width="1120" height="296" rx="13" fill="url(#card)" stroke="#3dd6d0" stroke-opacity="0.8" filter="url(#sh)"/>
+<text x="52" y="136" font-size="12.5" font-weight="bold" fill="#8fbfca">what the probe can do</text>
+<text x="850" y="136" font-size="13" font-weight="bold" text-anchor="middle" fill="#5ee6a0">root</text>
+<text x="1030" y="136" font-size="13" font-weight="bold" text-anchor="middle" fill="#ff6f7d">no root</text>
+<path d="M44 154 H1136" stroke="#2b6677"/>
+<text x="52" y="184" font-size="14" fill="#eefafb">Video stream checks over udp, rtp, http</text>
+<text x="850" y="185" font-size="17" font-weight="bold" text-anchor="middle" fill="#5ee6a0">✔</text>
+<text x="1030" y="185" font-size="17" font-weight="bold" text-anchor="middle" fill="#5ee6a0">✔</text>
+<path d="M44 202 H1136" stroke="#2b6677"/>
+<text x="52" y="232" font-size="14" fill="#eefafb">Ethernet metrics: IAT, MLR/DF, TOS/DSCP, TTL, MAC</text>
+<text x="850" y="233" font-size="17" font-weight="bold" text-anchor="middle" fill="#5ee6a0">✔</text>
+<text x="1030" y="233" font-size="17" font-weight="bold" text-anchor="middle" fill="#ff6f7d">✖</text>
+<path d="M44 250 H1136" stroke="#2b6677"/>
+<text x="52" y="280" font-size="14" fill="#eefafb">Recording streams to Pcap</text>
+<text x="850" y="281" font-size="17" font-weight="bold" text-anchor="middle" fill="#5ee6a0">✔</text>
+<text x="1030" y="281" font-size="17" font-weight="bold" text-anchor="middle" fill="#ff6f7d">✖</text>
+<path d="M44 298 H1136" stroke="#2b6677"/>
+<text x="52" y="328" font-size="14" fill="#eefafb">Sniffer capture of mirrored traffic</text>
+<text x="850" y="329" font-size="17" font-weight="bold" text-anchor="middle" fill="#5ee6a0">✔</text>
+<text x="1030" y="329" font-size="17" font-weight="bold" text-anchor="middle" fill="#ff6f7d">✖</text>
+<path d="M44 346 H1136" stroke="#2b6677"/>
+<text x="52" y="376" font-size="14" fill="#eefafb">Multicast on ports below 1024</text>
+<text x="850" y="377" font-size="17" font-weight="bold" text-anchor="middle" fill="#5ee6a0">✔</text>
+<text x="1030" y="377" font-size="17" font-weight="bold" text-anchor="middle" fill="#ff6f7d">✖</text>
+<text x="40" y="434" font-size="13" fill="#cde7ec"><tspan font-family="Noto Color Emoji, sans-serif">🐳</tspan> <tspan font-family="Noto Color Emoji, sans-serif">🦭</tspan> In containers it is root with two extra capabilities, NET_RAW and NET_ADMIN, and the host network. Not --privileged.</text>
+<text x="40" y="462" font-size="13" fill="#cde7ec"><tspan font-family="Noto Color Emoji, sans-serif">🔒</tspan> Pcap download from the dashboard is off until you add --allow-pcap-download.</text>
+</g>
+</svg>

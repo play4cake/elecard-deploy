@@ -3,12 +3,13 @@
 <p align="center"><a href="#english">🇬🇧 English</a> · <a href="#russian">🇷🇺 Русский</a></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Elecard-Boro_probe-0a7bc2" alt="Elecard Boro probe">
-  <img src="https://img.shields.io/badge/systemd-service-30d475?logo=linux&logoColor=white" alt="systemd">
-  <img src="https://img.shields.io/badge/Docker-compose-2496ED?logo=docker&logoColor=white" alt="Docker">
-  <img src="https://img.shields.io/badge/Podman-Quadlet-892CA0?logo=podman&logoColor=white" alt="Podman">
-  <img src="https://img.shields.io/badge/Windows-service-0078d4" alt="Windows service">
-  <img src="https://img.shields.io/badge/license-MIT-lightgrey" alt="MIT">
+  <a href="https://github.com/play4cake/elecard-deploy/releases"><img src="https://img.shields.io/github/v/tag/play4cake/elecard-deploy?label=release&amp;style=flat-square&amp;color=7cc4ff&amp;labelColor=231b4a" alt="Release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/play4cake/elecard-deploy?style=flat-square&amp;color=a99be0&amp;labelColor=231b4a" alt="License: MIT"></a>
+  <img src="docs/badges/systemd.svg" alt="systemd service">
+  <img src="docs/badges/docker.svg" alt="Docker Compose">
+  <img src="docs/badges/podman.svg" alt="Podman Quadlet">
+  <img src="docs/badges/windows.svg" alt="Windows service">
+  <img src="docs/badges/dry-run.svg" alt="--dry-run shows the files first">
 </p>
 
 <a id="contents"></a>
@@ -44,6 +45,8 @@ Ready-made files to run the [Elecard Boro](https://boro.elecard.com) probe on Li
 Boro is a cloud service that checks the quality of video streams (`udp://`, `rtp://`, `http(s)://`, `file://`). The probe runs on your machine, watches the streams and sends the results to the Boro dashboard.
 
 > This repo has no probe files from Elecard. You download the probe from your own Boro project, and these scripts help you run it.
+
+<p align="center"><img src="docs/how-it-works.png" alt="How the kit works: your probe archive and authkey.pub, generate.sh, four ways to run, the probe on the host, your streams, the Boro server" width="100%"></p>
 
 <a id="en-what-s-inside"></a>
 ## ✨ What's inside
@@ -93,6 +96,8 @@ The name looks like a public key, but it is not one. It is a small JSON file wit
 | 🐳 **Docker** | Your server already runs things with Docker Compose |
 | 🦭 **Podman** | Fedora / RHEL / Rocky / Alma, or you like Quadlet units |
 
+<p align="center"><img src="docs/ways-to-run.png" alt="systemd, Docker, Podman and Windows side by side: where the file is, how to start, where the log is, how it restarts" width="100%"></p>
+
 All three work the same way inside: the probe stays in your folder on the host, and it runs as root with access to the host network. So updating the probe is always "replace the files and restart".
 
 The generator takes the same options in all modes:
@@ -114,6 +119,11 @@ The generator takes the same options in all modes:
 
 Run `./generate.sh --help` for the full list.
 
+<details>
+<summary>👀 What <code>--dry-run</code> shows</summary>
+<p align="center"><img src="docs/terminal-dry-run.png" alt="Terminal: generate.sh podman with dry run prints monitor.cfg and the Quadlet file, nothing is written" width="95%"><br><sub>Shortened: … marks the lines left out</sub></p>
+</details>
+
 <a id="en-4a-systemd"></a>
 ## 🧩 4a. systemd
 
@@ -125,6 +135,8 @@ sudo systemctl enable --now boro-probe
 ```
 
 You get `/etc/systemd/system/boro-probe.service`. It restarts the probe if it falls, waits 2 minutes between tries, and on SELinux systems it labels the binary so systemd can start it.
+
+<p align="center"><img src="docs/terminal-systemd.svg" alt="Animated terminal: generate.sh writes the unit, the service starts, a second run refuses to replace monitor.cfg" width="95%"><br><sub>A still frame: <a href="docs/terminal-systemd.png">terminal-systemd.png</a></sub></p>
 
 <a id="en-4b-docker"></a>
 ## 🐳 4b. Docker
@@ -231,6 +243,8 @@ Without root the probe still runs, but it loses:
 - sniffer capture of mirrored traffic
 - multicast on ports below 1024
 
+<p align="center"><img src="docs/why-root.png" alt="Table: what the probe can do with root and without root" width="90%"></p>
+
 <a id="en-check-that-it-works"></a>
 ## 🩺 Check that it works
 
@@ -294,6 +308,8 @@ Boro это облачный сервис, который проверяет к�
 
 > Файлов пробника от Elecard здесь нет. Пробник вы скачиваете из своего проекта в Boro, а эти скрипты помогают его запустить.
 
+<p align="center"><img src="docs/how-it-works.png" alt="Как устроен набор: ваш архив пробника и authkey.pub, generate.sh, четыре способа запуска, пробник на хосте, ваши потоки, сервер Boro" width="100%"><br><sub>Схема (подписи на английском)</sub></p>
+
 <a id="ru-what-s-inside"></a>
 ## ✨ Что внутри
 
@@ -342,6 +358,8 @@ Boro это облачный сервис, который проверяет к�
 | 🐳 **Docker** | На сервере уже всё крутится через Docker Compose |
 | 🦭 **Podman** | Fedora / RHEL / Rocky / Alma, или вам нравятся Quadlet-юниты |
 
+<p align="center"><img src="docs/ways-to-run.png" alt="systemd, Docker, Podman и Windows рядом: где лежит файл, как запустить, где журнал, как перезапускается" width="100%"></p>
+
 Внутри все три способа устроены одинаково: пробник лежит в вашей папке на хосте и работает от root с доступом к сети хоста. Поэтому обновление всегда одно и то же: заменить файлы и перезапустить.
 
 У генератора одни и те же опции во всех режимах:
@@ -363,6 +381,11 @@ Boro это облачный сервис, который проверяет к�
 
 Полный список: `./generate.sh --help`.
 
+<details>
+<summary>👀 Что показывает <code>--dry-run</code></summary>
+<p align="center"><img src="docs/terminal-dry-run.png" alt="Терминал: generate.sh podman с dry-run печатает monitor.cfg и Quadlet-файл, ничего не записывает" width="95%"><br><sub>Сокращено: … на месте пропущенных строк</sub></p>
+</details>
+
 <a id="ru-4a-systemd"></a>
 ## 🧩 4а. systemd
 
@@ -374,6 +397,8 @@ sudo systemctl enable --now boro-probe
 ```
 
 Получится `/etc/systemd/system/boro-probe.service`. Если пробник упадёт, служба поднимет его снова, с паузой 2 минуты между попытками. На системах с SELinux она ставит бинарнику нужную метку, чтобы systemd мог его запустить.
+
+<p align="center"><img src="docs/terminal-systemd.svg" alt="Анимированный терминал: generate.sh пишет юнит, служба запускается, повторный запуск отказывается заменить monitor.cfg" width="95%"><br><sub>Статичный кадр: <a href="docs/terminal-systemd.png">terminal-systemd.png</a></sub></p>
 
 <a id="ru-4b-docker"></a>
 ## 🐳 4б. Docker
@@ -479,6 +504,8 @@ sudo podman run -d --name boro-probe --restart always \
 - запись потоков в Pcap
 - захват зеркалированного трафика сниффером
 - мультикаст на портах ниже 1024
+
+<p align="center"><img src="docs/why-root.png" alt="Таблица: что пробник умеет с root и без него" width="90%"></p>
 
 <a id="ru-check-that-it-works"></a>
 ## 🩺 Проверить, что работает

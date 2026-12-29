@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="587" viewBox="0 0 1000 587">
+<!-- Terminal: output of generate.sh podman ‐‐dry-run, shortened with … -->
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1a2e"/><stop offset="0.6" stop-color="#0f2b40"/><stop offset="1" stop-color="#0f4650"/></linearGradient>
+<linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#143a4e"/><stop offset="1" stop-color="#0f2c3e"/></linearGradient>
+<linearGradient id="blk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#19485c"/><stop offset="1" stop-color="#143a4e"/></linearGradient>
+<linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#174558"/><stop offset="1" stop-color="#123547"/></linearGradient>
+<linearGradient id="hdr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3dd6d0"/><stop offset="1" stop-color="#4a9ff5"/></linearGradient>
+<pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="1.2" fill="#3dd6d0" opacity="0.12"/></pattern>
+<filter id="sh" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#000000" flood-opacity="0.45"/></filter>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#5ee6a0"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#ff6f7d"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#ffb84d"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#7cc4ff"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#c49bff"/></marker><marker id="ay" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#ffe08a"/></marker>
+</defs>
+<rect width="1000" height="587" rx="16" fill="url(#bg)"/><rect width="1000" height="587" rx="16" fill="url(#dots)"/>
+<g font-family="DejaVu Sans, Noto Sans, sans-serif">
+<rect x="12" y="12" width="976" height="563" rx="12" fill="#08121d" stroke="#2b6677" filter="url(#sh)"/>
+<path d="M12 24 A12 12 0 0 1 24 12 H976 A12 12 0 0 1 988 24 V46 H12 Z" fill="url(#bar)"/><circle cx="34" cy="29" r="6" fill="#ff6f7d"/><circle cx="54" cy="29" r="6" fill="#ffb84d"/><circle cx="74" cy="29" r="6" fill="#5ee6a0"/>
+<text x="500.0" y="34" font-size="13" text-anchor="middle" fill="#cde7ec">stream-server — look first: --dry-run writes nothing</text>
+<text x="26" y="74" font-size="13" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eefafb"><tspan fill="#5ee6a0">$</tspan> ./generate.sh podman --probe-dir /opt/boro/lin64 --description "probe-01" --dry-run</text>
+<text x="26" y="93" font-size="13" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eefafb"><tspan fill="#7cc4ff">&gt;&gt;</tspan> dry run: nothing is written</text>
+<text x="26" y="122" font-size="13" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eefafb"><tspan fill="#ffe08a">===== /opt/boro/lin64/monitor.cfg (mode 644) =====</tspan></text>
+<text x="26" y="141" font-size="13" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eefafb">{"config": {</text>
+<text x="26" y="160" font-size="13" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eefafb">  "AppDescription": <tspan fill="#5ee6a0">"probe-01"</tspan>,</text>
+<text x="26" y="179" font-size="13" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eefafb">  "server": <tspan fill="#5ee6a0">"https://api.boro.elecard.com"</tspan>,</text>
+<text x="26" y="198" font-size="13" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eefafb"><tspan fill="#8fbfca">//  "proxy": "http://proxy.example:3128", // proxy to reach the Boro server</tspan></text>
+<text x="26" y="217" font-size="13" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eefafb">  "allowDownloadPcapDump": <tspan fill="#ffb84d">false</tspan></text>
+<text x="26" y="236" font-size="13" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eefafb">}}</text>
+<text x="26" y="265" font-size="13" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eefafb"><tspan fill="#ffe08a">===== /etc/containers/systemd/boro-probe.container (mode 644) =====</tspan></text>
+<text x="26" y="284" font-size="13" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eefafb"><tspan fill="#8fbfca"># Generated by elecard-deploy (generate.sh podman)</tspan></text>
+<text x="26" y="303" font-size="13" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eefafb"><tspan fill="#8fbfca"># Quadlet unit: systemd turns this file into boro-probe.service.</tspan></text>
+<text x="26" y="322" font-size="13" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eefafb"><tspan fill="#c49bff">[Unit]</tspan></text>
+<text x="26" y="341" font-size="13" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eefafb">Description=Elecard Boro probe (boro-probe, Podman)</text>
+<text x="26" y="360" font-size="13" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eefafb"><tspan fill="#8fbfca">…</tspan></text>
+<text x="26" y="379" font-size="13" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eefafb"><tspan fill="#c49bff">[Container]</tspan></text>
+<text x="26" y="398" font-size="13" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eefafb">ContainerName=boro-probe</text>
+<text x="26" y="417" font-size="13" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eefafb">Image=localhost/boro-probe-runtime:1</text>
+<text x="26" y="436" font-size="13" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eefafb"><tspan fill="#8fbfca">…</tspan></text>
+<text x="26" y="455" font-size="13" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eefafb">Network=host</text>
+<text x="26" y="474" font-size="13" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eefafb">AddCapability=NET_RAW NET_ADMIN</text>
+<text x="26" y="493" font-size="13" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eefafb"><tspan fill="#8fbfca">…</tspan></text>
+<text x="26" y="512" font-size="13" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eefafb">Volume=/opt/boro/lin64:/opt/boro/lin64:Z</text>
+<text x="26" y="531" font-size="13" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eefafb"><tspan fill="#8fbfca">…</tspan></text>
+<text x="26" y="550" font-size="13" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eefafb">HealthCmd=pgrep -x streamMonitor</text>
+</g>
+</svg>
