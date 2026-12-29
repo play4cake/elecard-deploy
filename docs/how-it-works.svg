@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+<!-- How it works; files, options and names are from generate.sh and windows/*.bat -->
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1a2e"/><stop offset="0.6" stop-color="#0f2b40"/><stop offset="1" stop-color="#0f4650"/></linearGradient>
+<linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#143a4e"/><stop offset="1" stop-color="#0f2c3e"/></linearGradient>
+<linearGradient id="blk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#19485c"/><stop offset="1" stop-color="#143a4e"/></linearGradient>
+<linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#174558"/><stop offset="1" stop-color="#123547"/></linearGradient>
+<linearGradient id="hdr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3dd6d0"/><stop offset="1" stop-color="#4a9ff5"/></linearGradient>
+<pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="1.2" fill="#3dd6d0" opacity="0.12"/></pattern>
+<filter id="sh" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#000000" flood-opacity="0.45"/></filter>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#5ee6a0"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#ff6f7d"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#ffb84d"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#7cc4ff"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#c49bff"/></marker><marker id="ay" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#ffe08a"/></marker>
+</defs>
+<rect width="1280" height="720" rx="16" fill="url(#bg)"/><rect width="1280" height="720" rx="16" fill="url(#dots)"/>
+<g font-family="DejaVu Sans, Noto Sans, sans-serif">
+<text x="40" y="48" font-size="26" font-weight="bold" fill="#ffffff">How the deploy kit works</text>
+<rect x="40" y="58" width="120" height="3" rx="1.5" fill="url(#hdr)"/>
+<text x="40" y="84" font-size="14" fill="#8fbfca">you download the probe from your own project → generate.sh writes the files for your way → the probe runs from a folder on the host</text>
+<rect x="30" y="108" width="330" height="190" rx="13" fill="url(#card)" stroke="#3dd6d0" stroke-opacity="0.8" filter="url(#sh)"/>
+<text x="50" y="139" font-size="17" font-weight="bold" fill="#ffffff"><tspan font-family="Noto Color Emoji, sans-serif">📥</tspan> You bring</text>
+<text x="50" y="159" font-size="12.5" fill="#8fbfca">not in this repo</text>
+<rect x="46" y="172" width="298" height="52" rx="10" fill="url(#blk)" stroke="#2b6677"/>
+<circle cx="70" cy="198.0" r="15" fill="#7cc4ff" fill-opacity="0.22"/>
+<text x="70" y="204.0" font-size="16" text-anchor="middle" fill="#cde7ec"><tspan font-family="Noto Color Emoji, sans-serif">📦</tspan></text>
+<text x="94" y="194.0" font-size="14.5" font-weight="bold" fill="#ffffff">Probe archive</text>
+<text x="94" y="212.0" font-size="12.5" fill="#cde7ec">Get Probe in your Boro project</text>
+<rect x="46" y="234" width="298" height="52" rx="10" fill="url(#blk)" stroke="#2b6677"/>
+<circle cx="70" cy="260.0" r="15" fill="#ff6f7d" fill-opacity="0.22"/>
+<text x="70" y="266.0" font-size="16" text-anchor="middle" fill="#cde7ec"><tspan font-family="Noto Color Emoji, sans-serif">🔑</tspan></text>
+<text x="94" y="256.0" font-size="14.5" font-weight="bold" fill="#ffffff">authkey.pub</text>
+<text x="94" y="274.0" font-size="12.5" fill="#cde7ec">a token of the project: keep it secret</text>
+<rect x="30" y="330" width="330" height="150" rx="13" fill="url(#card)" stroke="#3dd6d0" stroke-opacity="0.8" filter="url(#sh)"/>
+<text x="50" y="361" font-size="17" font-weight="bold" fill="#ffffff"><tspan font-family="Noto Color Emoji, sans-serif">🛠️</tspan> generate.sh</text>
+<text x="50" y="381" font-size="12.5" fill="#8fbfca">Bash, --dry-run shows everything first</text>
+<text x="50" y="402" font-size="12.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#ffe08a">--probe-dir /opt/boro/lin64</text>
+<text x="50" y="424" font-size="12.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#ffe08a">--authkey ~/authkey.pub</text>
+<text x="50" y="446" font-size="12.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#ffe08a">--description "probe-01"</text>
+<rect x="470" y="108" width="360" height="372" rx="13" fill="url(#card)" stroke="#3dd6d0" stroke-opacity="0.8" filter="url(#sh)"/>
+<text x="490" y="139" font-size="17" font-weight="bold" fill="#ffffff"><tspan font-family="Noto Color Emoji, sans-serif">🧭</tspan> Pick a way</text>
+<text x="490" y="159" font-size="12.5" fill="#8fbfca">the same probe folder in all of them</text>
+<rect x="486" y="172" width="328" height="62" rx="10" fill="url(#blk)" stroke="#2b6677"/>
+<circle cx="510" cy="203.0" r="15" fill="#5ee6a0" fill-opacity="0.22"/>
+<text x="510" y="209.0" font-size="16" text-anchor="middle" fill="#cde7ec"><tspan font-family="Noto Color Emoji, sans-serif">🧩</tspan></text>
+<text x="534" y="199.0" font-size="14.5" font-weight="bold" fill="#ffffff">systemd</text>
+<text x="534" y="217.0" font-size="12" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#ffe08a">boro-probe.service</text>
+<rect x="486" y="246" width="328" height="62" rx="10" fill="url(#blk)" stroke="#2b6677"/>
+<circle cx="510" cy="277.0" r="15" fill="#7cc4ff" fill-opacity="0.22"/>
+<text x="510" y="283.0" font-size="16" text-anchor="middle" fill="#cde7ec"><tspan font-family="Noto Color Emoji, sans-serif">🐳</tspan></text>
+<text x="534" y="273.0" font-size="14.5" font-weight="bold" fill="#ffffff">Docker</text>
+<text x="534" y="291.0" font-size="12" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#ffe08a">compose.yaml + Dockerfile</text>
+<rect x="486" y="320" width="328" height="62" rx="10" fill="url(#blk)" stroke="#2b6677"/>
+<circle cx="510" cy="351.0" r="15" fill="#c49bff" fill-opacity="0.22"/>
+<text x="510" y="357.0" font-size="16" text-anchor="middle" fill="#cde7ec"><tspan font-family="Noto Color Emoji, sans-serif">🦭</tspan></text>
+<text x="534" y="347.0" font-size="14.5" font-weight="bold" fill="#ffffff">Podman</text>
+<text x="534" y="365.0" font-size="12" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#ffe08a">boro-probe.container (Quadlet)</text>
+<rect x="486" y="394" width="328" height="62" rx="10" fill="url(#blk)" stroke="#2b6677"/>
+<circle cx="510" cy="425.0" r="15" fill="#ffb84d" fill-opacity="0.22"/>
+<text x="510" y="431.0" font-size="16" text-anchor="middle" fill="#cde7ec"><tspan font-family="Noto Color Emoji, sans-serif">🪟</tspan></text>
+<text x="534" y="421.0" font-size="14.5" font-weight="bold" fill="#ffffff">Windows service</text>
+<text x="534" y="439.0" font-size="12" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#ffe08a">install-service.bat (no generate.sh)</text>
+<rect x="940" y="108" width="310" height="372" rx="13" fill="url(#card)" stroke="#3dd6d0" stroke-opacity="0.8" filter="url(#sh)"/>
+<text x="960" y="139" font-size="17" font-weight="bold" fill="#ffffff"><tspan font-family="Noto Color Emoji, sans-serif">📡</tspan> The probe on your host</text>
+<text x="960" y="159" font-size="12.5" fill="#8fbfca">streamMonitor, as root on Linux</text>
+<rect x="956" y="172" width="278" height="62" rx="10" fill="url(#blk)" stroke="#2b6677"/>
+<circle cx="980" cy="203.0" r="15" fill="#7cc4ff" fill-opacity="0.22"/>
+<text x="980" y="209.0" font-size="16" text-anchor="middle" fill="#cde7ec"><tspan font-family="Noto Color Emoji, sans-serif">🌐</tspan></text>
+<text x="1004" y="199.0" font-size="14.5" font-weight="bold" fill="#ffffff">Host network</text>
+<text x="1004" y="217.0" font-size="12.5" fill="#cde7ec">sees multicast on real cards</text>
+<rect x="956" y="246" width="278" height="62" rx="10" fill="url(#blk)" stroke="#2b6677"/>
+<circle cx="980" cy="277.0" r="15" fill="#5ee6a0" fill-opacity="0.22"/>
+<text x="980" y="283.0" font-size="16" text-anchor="middle" fill="#cde7ec"><tspan font-family="Noto Color Emoji, sans-serif">📂</tspan></text>
+<text x="1004" y="273.0" font-size="14.5" font-weight="bold" fill="#ffffff">/opt/boro/lin64</text>
+<text x="1004" y="291.0" font-size="12.5" fill="#cde7ec">monitor.cfg, .stored.cache, record/</text>
+<rect x="956" y="320" width="278" height="62" rx="10" fill="url(#blk)" stroke="#2b6677"/>
+<circle cx="980" cy="351.0" r="15" fill="#ffb84d" fill-opacity="0.22"/>
+<text x="980" y="357.0" font-size="16" text-anchor="middle" fill="#cde7ec"><tspan font-family="Noto Color Emoji, sans-serif">🔁</tspan></text>
+<text x="1004" y="347.0" font-size="14.5" font-weight="bold" fill="#ffffff">Restart</text>
+<text x="1004" y="365.0" font-size="12.5" fill="#cde7ec">after a crash: the Linux ways</text>
+<rect x="956" y="404" width="278" height="34" rx="9" fill="#08121d" stroke="#5ee6a0" stroke-opacity="0.7"/>
+<text x="970" y="425.5" font-size="12" fill="#eefafb"><tspan font-family="Noto Color Emoji, sans-serif">🩺</tspan> healthcheck: Docker and Podman</text>
+<path d="M195 300 L195 328" fill="none" stroke="#7cc4ff" stroke-width="2.4" marker-end="url(#ab)"/>
+<circle cx="195" cy="313" r="11" fill="#7cc4ff"/>
+<text x="195" y="317.5" font-size="12" font-weight="bold" text-anchor="middle" fill="#14122b">1</text>
+<path d="M362 405 L415 405 L415 277 L468 277" fill="none" stroke="#5ee6a0" stroke-width="2.4" marker-end="url(#ag)"/>
+<circle cx="415" cy="340" r="11" fill="#5ee6a0"/>
+<text x="415" y="344.5" font-size="12" font-weight="bold" text-anchor="middle" fill="#14122b">2</text>
+<path d="M832 277 L938 277" fill="none" stroke="#ffb84d" stroke-width="2.4" marker-end="url(#ao)"/>
+<circle cx="885" cy="277" r="11" fill="#ffb84d"/>
+<text x="885" y="281.5" font-size="12" font-weight="bold" text-anchor="middle" fill="#14122b">3</text>
+<rect x="30" y="520" width="560" height="160" rx="13" fill="url(#card)" stroke="#3dd6d0" stroke-opacity="0.8" filter="url(#sh)"/>
+<text x="50" y="551" font-size="16" font-weight="bold" fill="#ffffff"><tspan font-family="Noto Color Emoji, sans-serif">🎬</tspan> Your streams</text>
+<text x="50" y="582" font-size="14" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#ffe08a">udp://  rtp://  http(s)://  file://</text>
+<text x="50" y="608" font-size="12.5" fill="#cde7ec">incoming: only the ports your streams come to,</text>
+<text x="50" y="628" font-size="12.5" fill="#cde7ec">plus 162/udp for SNMP traps, if you use them</text>
+<rect x="690" y="520" width="560" height="160" rx="13" fill="url(#card)" stroke="#3dd6d0" stroke-opacity="0.8" filter="url(#sh)"/>
+<text x="710" y="551" font-size="16" font-weight="bold" fill="#ffffff"><tspan font-family="Noto Color Emoji, sans-serif">☁️</tspan> Boro server (cloud)</text>
+<text x="710" y="582" font-size="14" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#ffe08a">https://api.boro.elecard.com</text>
+<text x="710" y="608" font-size="12.5" fill="#cde7ec">outgoing: 443/tcp, DNS 53, STUN 3478/udp and 19302/udp</text>
+<text x="710" y="628" font-size="12.5" fill="#cde7ec">results on the dashboard, tasks back to the probe</text>
+<text x="710" y="652" font-size="12.5" fill="#cde7ec">--server and --proxy if you need another way out</text>
+<path d="M592 560 L640 560 L640 500 L990 500 L990 482" fill="none" stroke="#7cc4ff" stroke-width="2.4" marker-end="url(#ab)"/>
+<circle cx="640" cy="528" r="11" fill="#7cc4ff"/>
+<text x="640" y="532.5" font-size="12" font-weight="bold" text-anchor="middle" fill="#14122b">4</text>
+<path d="M1140 482 L1140 518" fill="none" stroke="#5ee6a0" stroke-width="2.4" marker-end="url(#ag)" marker-start="url(#ag)"/>
+<circle cx="1140" cy="500" r="11" fill="#5ee6a0"/>
+<text x="1140" y="504.5" font-size="12" font-weight="bold" text-anchor="middle" fill="#14122b">5</text>
+</g>
+</svg>
