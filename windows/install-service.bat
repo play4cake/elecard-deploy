@@ -1,7 +1,10 @@
 @echo off
-rem Installs the Boro probe as a Windows service.
-rem Put this file next to streamMonitor.exe and run it as Administrator.
-rem Usage: install-service.bat [ServiceName]   (default: Boro_service)
+rem EN: Installs the Boro probe as a Windows service.
+rem   Put this file next to streamMonitor.exe and run it as Administrator.
+rem   Usage: install-service.bat [ServiceName]   (default: Boro_service)
+rem RU: Устанавливает пробу Boro как службу Windows.
+rem   Положите этот файл рядом со streamMonitor.exe и запустите от имени администратора.
+rem   Запуск: install-service.bat [ИмяСлужбы]   (по умолчанию: Boro_service)
 setlocal
 set "SVC=%~1"
 if "%SVC%"=="" set "SVC=Boro_service"

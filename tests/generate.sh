@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
-# generate.sh with a stand-in probe folder: all three kinds of deploy files, a kept monitor.cfg, --dry-run.
-# Nothing is installed and nothing is started.
+# EN: generate.sh with a stand-in probe folder: all three kinds of deploy files, a kept monitor.cfg, --dry-run.
+#   Nothing is installed and nothing is started.
+# RU: generate.sh с подставной папкой пробы: все три вида файлов развёртывания, сохранённый monitor.cfg, --dry-run.
+#   Ничего не устанавливается и не запускается.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 t=$(mktemp -d); trap 'rm -rf "$t"' EXIT
