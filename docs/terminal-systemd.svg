@@ -50,8 +50,8 @@
 <text x="26" y="370" font-size="13" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eefafb"><tspan fill="#5ee6a0">$</tspan> sudo ./generate.sh systemd --probe-dir /opt/boro/lin64 --description "probe-02"</text>
 </g>
 <g class="s s9">
-<text x="26" y="389" font-size="13" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eefafb"><tspan fill="#ff6f7d">error:</tspan> /opt/boro/lin64/monitor.cfg already exists. The probe stores its tasks in it, so it is not replaced.</text>
-<text x="26" y="408" font-size="13" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eefafb">Use --force-config if you really want a fresh file.</text>
+<text x="26" y="389" font-size="13" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eefafb"><tspan fill="#7cc4ff">&gt;&gt;</tspan> monitor.cfg: keeping the existing file, the probe stores its tasks in it</text>
+<text x="26" y="408" font-size="13" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" fill="#eefafb"><tspan fill="#7cc4ff">&gt;&gt;</tspan> warning: not applied: --description. Stop the probe and edit monitor.cfg by hand</text>
 </g>
 </g>
 </svg>
