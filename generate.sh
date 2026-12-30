@@ -40,8 +40,9 @@ podman:
   --quadlet-dir DIR      where to put the .container file (default: /etc/containers/systemd)
   --image NAME           runtime image tag (default: localhost/boro-probe-runtime:1)
 
-monitor.cfg is written only when --description, --server, --proxy or
---allow-pcap-download is given, or when the probe folder has no monitor.cfg yet.
+An existing monitor.cfg is kept, because the probe stores its tasks in it. Then
+--description, --server, --proxy and --allow-pcap-download are not applied, and
+the script says so. --force-config writes a fresh file and drops the tasks.
 EOF
 }
 
@@ -116,15 +117,15 @@ put_file() {
 json_str() { local s="${1//\\/\\\\}"; s="${s//\"/\\\"}"; printf '"%s"' "$s"; }
 
 write_config() {
-  local cfg="$PROBE_DIR/monitor.cfg" touch=0
-  [[ -n "$DESCRIPTION$SERVER$PROXY$ALLOW_PCAP" ]] && touch=1
-  [[ -f "$cfg" ]] || touch=1
-  if [[ "$touch" == 0 ]]; then
-    info "monitor.cfg: keeping the existing file"
-    return
-  fi
-  if [[ -f "$cfg" && "$FORCE_CONFIG" != 1 && "$DRY_RUN" != 1 ]]; then
-    die "$cfg already exists. The probe stores its tasks in it, so it is not replaced. Use --force-config if you really want a fresh file."
+  local cfg="$PROBE_DIR/monitor.cfg" skipped=""
+  if [[ -f "$cfg" && "$FORCE_CONFIG" != 1 ]]; then
+    info "monitor.cfg: keeping the existing file, the probe stores its tasks in it"
+    [[ -n "$DESCRIPTION" ]] && skipped+=" --description"
+    [[ -n "$SERVER" ]] && skipped+=" --server"
+    [[ -n "$PROXY" ]] && skipped+=" --proxy"
+    [[ -n "$ALLOW_PCAP" ]] && skipped+=" --allow-pcap-download"
+    [[ -n "$skipped" ]] && info "warning: not applied:$skipped. Stop the probe and edit monitor.cfg by hand"
+    return 0
   fi
   local desc="${DESCRIPTION:-$(hostname -s 2>/dev/null || echo probe)}"
   local server="${SERVER:-https://api.boro.elecard.com}"

@@ -136,7 +136,7 @@ sudo systemctl enable --now boro-probe
 
 You get `/etc/systemd/system/boro-probe.service`. It restarts the probe if it falls, waits 2 minutes between tries, and on SELinux systems it labels the binary so systemd can start it.
 
-<p align="center"><img src="docs/terminal-systemd.svg" alt="Animated terminal: generate.sh writes the unit, the service starts, a second run refuses to replace monitor.cfg" width="95%"><br><sub>A still frame: <a href="docs/terminal-systemd.png">terminal-systemd.png</a></sub></p>
+<p align="center"><img src="docs/terminal-systemd.svg" alt="Animated terminal: generate.sh writes the unit, the service starts, a second run keeps monitor.cfg" width="95%"><br><sub>A still frame: <a href="docs/terminal-systemd.png">terminal-systemd.png</a></sub></p>
 
 <a id="en-4b-docker"></a>
 ## 🐳 4b. Docker
@@ -231,7 +231,9 @@ If you prefer to do it by hand: `streamMonitor.exe -RBoro_service` installs the 
 | `proxy` | HTTP proxy. Remove `//` to turn it on |
 | `allowDownloadPcapDump` | `true` lets you download Pcap records from the browser. Off by default for safety |
 
-⚠️ After the first start the probe writes its tasks into this file. The generator never overwrites an existing `monitor.cfg` unless you add `--force-config`.
+⚠️ After the first start the probe writes its tasks into this file. The generator keeps an existing `monitor.cfg` and still makes the other files. It warns that `--description`, `--server`, `--proxy` and `--allow-pcap-download` were not applied. `--force-config` writes a fresh file and drops the tasks.
+
+**Moving to another way**, for example from systemd to Docker: stop the old probe first (see [Remove](#en-remove)), then run the generator with the same `--probe-dir`. Two probes must not run from one folder.
 
 <a id="en-why-root"></a>
 ## 🛡️ Why root
@@ -398,7 +400,7 @@ sudo systemctl enable --now boro-probe
 
 Получится `/etc/systemd/system/boro-probe.service`. Если пробник упадёт, служба поднимет его снова, с паузой 2 минуты между попытками. На системах с SELinux она ставит бинарнику нужную метку, чтобы systemd мог его запустить.
 
-<p align="center"><img src="docs/terminal-systemd.svg" alt="Анимированный терминал: generate.sh пишет юнит, служба запускается, повторный запуск отказывается заменить monitor.cfg" width="95%"><br><sub>Статичный кадр: <a href="docs/terminal-systemd.png">terminal-systemd.png</a></sub></p>
+<p align="center"><img src="docs/terminal-systemd.svg" alt="Анимированный терминал: generate.sh пишет юнит, служба запускается, повторный запуск оставляет monitor.cfg" width="95%"><br><sub>Статичный кадр: <a href="docs/terminal-systemd.png">terminal-systemd.png</a></sub></p>
 
 <a id="ru-4b-docker"></a>
 ## 🐳 4б. Docker
@@ -493,7 +495,9 @@ sudo podman run -d --name boro-probe --restart always \
 | `proxy` | HTTP-прокси. Уберите `//`, чтобы включить |
 | `allowDownloadPcapDump` | `true` разрешает скачивать записи Pcap из браузера. По умолчанию выключено ради безопасности |
 
-⚠️ После первого запуска пробник сам записывает в этот файл свои задачи. Генератор не трогает уже существующий `monitor.cfg`, если не добавить `--force-config`.
+⚠️ После первого запуска пробник сам записывает в этот файл свои задачи. Генератор оставляет уже существующий `monitor.cfg` и всё равно создаёт остальные файлы. Он предупредит, что `--description`, `--server`, `--proxy` и `--allow-pcap-download` не применены. `--force-config` запишет файл заново, задачи пропадут.
+
+**Переход на другой способ**, например с systemd на Docker: сначала остановите старый пробник (см. [Удалить](#ru-remove)), потом запустите генератор с тем же `--probe-dir`. Два пробника не должны работать из одной папки.
 
 <a id="ru-why-root"></a>
 ## 🛡️ Зачем root
