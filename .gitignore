@@ -1,8 +1,8 @@
-# secrets: real auth keys never go to git
+# secrets: real auth keys never go to git · секреты: настоящие ключи не попадают в git
 authkey.pub
 *.authkey.pub
 
-# vendor files from the probe archive
+# vendor files from the probe archive · файлы производителя из архива пробы
 lin64/
 win64/
 share/
@@ -14,13 +14,13 @@ webrtc
 *.dll
 *.exe
 
-# generated deploy files and probe data
+# generated deploy files and probe data · созданные файлы развёртывания и данные пробы
 deploy/
 data/
 record/
 .stored.cache
 
-# editor and OS files
+# editor and OS files · файлы редакторов и системы
 .DS_Store
 Thumbs.db
 .vscode/
