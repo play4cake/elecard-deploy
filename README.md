@@ -4,6 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/play4cake/elecard-deploy/releases"><img src="https://img.shields.io/github/v/tag/play4cake/elecard-deploy?label=release&amp;style=flat-square&amp;color=7cc4ff&amp;labelColor=231b4a" alt="Release"></a>
+  <a href="https://github.com/play4cake/elecard-deploy/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/play4cake/elecard-deploy/ci.yml?branch=main&amp;label=CI&amp;style=flat-square&amp;labelColor=231b4a" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/play4cake/elecard-deploy?style=flat-square&amp;color=a99be0&amp;labelColor=231b4a" alt="License: MIT"></a>
   <img src="docs/badges/systemd.svg" alt="systemd service">
   <img src="docs/badges/docker.svg" alt="Docker Compose">
